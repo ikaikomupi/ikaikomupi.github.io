@@ -7,6 +7,16 @@ import Footer from "./Footer";
 
 const sertifikat = [
   {
+    slug: "akreditasi-prodi-ilkom-2024",
+    untuk: "Program Studi Ilmu Komunikasi",
+    peringkat: "A",
+    keputusan: "5152/SK/BAN-PT/Ak.Ppj/S/VII/2024",
+    berlaku: "31 Juli 2024 – 31 Juli 2029",
+    aktif: true,
+    w: 1287,
+    h: 910,
+  },
+  {
     slug: "akreditasi-prodi-ilkom-2019",
     untuk: "Program Studi Ilmu Komunikasi",
     peringkat: "A",
@@ -58,6 +68,14 @@ function Kartu({ s }) {
           </span>
           <h2 className="font-display text-xl leading-snug text-ika-ink">{s.untuk}</h2>
         </div>
+        <span
+          className={`mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-ika-ink ring-1 ${
+            s.aktif ? "bg-ika-kuning/20 ring-ika-kuning/60" : "bg-ika-bg ring-ika-line"
+          }`}
+        >
+          <span className={`h-1.5 w-1.5 rounded-full ${s.aktif ? "bg-ika-merah" : "bg-ika-muted"}`} />
+          {s.aktif ? "Berlaku saat ini" : "Arsip, masa berlaku sudah berakhir"}
+        </span>
         <dl className="mt-5 space-y-3 text-sm">
           <div>
             <dt className="text-ika-muted">Masa berlaku</dt>
@@ -99,15 +117,16 @@ export default function AkreditasiPage() {
       </header>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 md:pb-24">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {sertifikat.map((s) => (
             <Kartu key={s.slug} s={s} />
           ))}
         </div>
 
         <p className="mt-10 max-w-3xl rounded-2xl bg-ika-kuning/20 px-5 py-4 text-[15px] leading-relaxed text-ika-ink ring-1 ring-ika-kuning/60">
-          Pakai sertifikat yang masa berlakunya mencakup tanggal kelulusanmu. Sertifikat di atas adalah salinan untuk keperluan
-          administrasi; untuk status akreditasi terbaru, silakan cek langsung ke Prodi Ilmu Komunikasi UPI atau laman resmi BAN-PT.
+          Pakai sertifikat yang masa berlakunya mencakup tanggal kelulusanmu. Sertifikat 2024 ditandatangani secara elektronik
+          (BSrE, BSSN) dan keasliannya bisa dicek lewat kode QR di sertifikat. Sertifikat arsip disediakan untuk lulusan angkatan
+          sebelumnya.
         </p>
       </section>
 
