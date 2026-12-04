@@ -21,7 +21,7 @@ const Metodologi = lazy(() => import("./cpns/Metodologi"));
 export default function CpnsPage() {
   const { diperbarui } = useCpnsData();
   return (
-    <div className="min-h-screen bg-stone-950 pt-16">
+    <div className="min-h-screen bg-ika-bg pt-16 font-body text-ika-ink">
       <CpnsHeader diperbarui={formatTanggal(diperbarui)} />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <LmsProvider>

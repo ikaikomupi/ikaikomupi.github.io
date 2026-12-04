@@ -1,8 +1,8 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  AlertTriangle, LayoutDashboard, Sparkles, BookOpen, Send, ClipboardCheck, Wallet, FileText, ArrowRight, Crosshair, MapPinned, Timer,
+  AlertTriangle, LayoutDashboard, Sparkles, BookOpen, Send, ClipboardCheck, Wallet, FileText, ArrowRight,
 } from "lucide-react";
-import { IlusKompas } from "../beranda/Ilustrasi";
+import { Cincin, IlusKompas } from "../beranda/Ilustrasi";
 
 export const TABS = [
   { to: "/cpns", label: "Ringkasan", end: true, icon: LayoutDashboard },
@@ -14,60 +14,63 @@ export const TABS = [
   { to: "/cpns/metodologi", label: "Metodologi", icon: FileText },
 ];
 
-// Latar biru bertitik ala portal seleksi CPNS. Selalu biru di dua tema, jadi teks di atasnya putih.
-const BIRU = "linear-gradient(150deg, #4b8fd2 0%, #3373b4 45%, #1f4f86 100%)";
-const TITIK = {
-  backgroundImage: "radial-gradient(rgba(255,255,255,0.22) 1.6px, transparent 2px)",
-  backgroundSize: "14px 14px",
-  WebkitMaskImage: "radial-gradient(ellipse 70% 90% at 78% 40%, #000 15%, transparent 70%)",
-  maskImage: "radial-gradient(ellipse 70% 90% at 78% 40%, #000 15%, transparent 70%)",
-};
+const tombolUtama =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-ika-merah px-6 py-3 text-[15px] font-semibold text-[#fff] transition hover:brightness-110";
+const tombolGaris =
+  "inline-flex items-center justify-center gap-2 rounded-full border-2 border-ika-ink/20 px-6 py-3 text-[15px] font-semibold text-ika-ink transition-colors hover:border-ika-ink";
+
+// Balon obrolan, sama seperti di beranda: tema "komunikasi" IKOM.
+function Gelembung({ className = "", warna, judul, children }) {
+  return (
+    <div className={`absolute max-w-[62%] rounded-2xl bg-ika-bg px-3.5 py-2.5 text-[13px] leading-snug text-ika-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] ring-1 ring-ika-line ${className}`}>
+      <b className={`block ${warna}`}>{judul}</b>
+      {children}
+    </div>
+  );
+}
 
 function Pembuka({ diperbarui }) {
-  const chip = "absolute flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-sm font-semibold text-[#1f1d1a] shadow-[0_14px_30px_-12px_rgba(0,0,0,0.5)]";
   return (
-    <header className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
-      <div className="relative overflow-hidden rounded-[2rem] text-white" style={{ background: BIRU }}>
-        <div className="pointer-events-none absolute inset-0" style={TITIK} aria-hidden="true" />
-        <div className="relative grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:p-12">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-medium text-white ring-1 ring-white/20">
-              <span className="h-2 w-2 rounded-full bg-ika-kuning" />
-              IKA IKOM UPI · Seleksi CPNS
-            </p>
-            <h1 className="mt-5 font-display text-5xl font-medium leading-none tracking-[-0.02em] sm:text-6xl">
-              <span className="text-ika-kuning">KOM</span>pas ASN
-            </h1>
-            <p className="mt-4 font-display text-2xl italic leading-snug text-white/90 sm:text-[1.7rem]">
-              Penunjuk arah alumni Ilkom menuju kursi ASN.
-            </p>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/80 sm:text-base">
-              Pilih formasi CPNS pakai data, bukan tebakan: kuota, ketatnya persaingan, dan skor SKD yang biasanya lolos sampai SKB.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/cpns/rekomendasi"
-                className="inline-flex items-center gap-2 rounded-full bg-ika-kuning px-5 py-3 text-[15px] font-semibold text-[#1f1d1a] transition hover:brightness-105"
-              >
-                Cari formasi buat skormu <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-              </Link>
-              <Link
-                to="/cpns/belajar"
-                className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold text-white ring-1 ring-white/45 transition hover:bg-white/10"
-              >
-                <Timer className="h-4 w-4" /> Latihan tryout SKD
-              </Link>
-            </div>
-            {diperbarui && <p className="mt-6 text-xs text-white/65">Data diperbarui {diperbarui}</p>}
+    <header className="relative overflow-hidden">
+      <Cincin className="pointer-events-none absolute -left-40 -top-24 h-[30rem] w-[30rem] opacity-[0.07]" tebal={26} />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-16 lg:pt-16">
+        <div>
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-ika-surface px-3.5 py-1.5 text-sm text-ika-muted">
+            <span className="h-2 w-2 rounded-full bg-ika-merah" />
+            Program IKA IKOM UPI · Seleksi CPNS
+          </p>
+          <h1 className="font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-0.02em] text-ika-ink sm:text-[4.2rem]">
+            <span className="text-ika-merah">KOM</span>pas ASN
+          </h1>
+          <p className="mt-4 font-display text-2xl leading-snug text-ika-ink/90 sm:text-[1.75rem]">Penunjuk arah alumni Ilkom menuju kursi ASN.</p>
+          <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ika-muted">
+            Pilih formasi CPNS pakai data, bukan tebakan: kuota, ketatnya persaingan, dan skor SKD yang biasanya lolos sampai SKB.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link to="/cpns/rekomendasi" className={tombolUtama}>
+              Cari formasi buat skormu <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+            </Link>
+            <Link to="/cpns/belajar" className={tombolGaris}>Latihan tryout SKD</Link>
           </div>
-          <div className="relative mx-auto hidden w-full max-w-[22rem] sm:block" aria-hidden="true">
-            <div className="absolute inset-[6%] rounded-full bg-white/12 ring-1 ring-white/20" />
-            <div className="absolute inset-[18%] rounded-full bg-white/10" />
-            <IlusKompas className="relative w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]" />
-            <span className={`${chip} -left-2 top-[8%] -rotate-3`}><Crosshair className="h-4 w-4 text-ika-merah" /> Target SKD</span>
-            <span className={`${chip} -right-1 top-[42%] rotate-2`}><MapPinned className="h-4 w-4 text-[#2563a8]" /> Peta formasi</span>
-            <span className={`${chip} bottom-[4%] left-[10%] -rotate-1`}><BookOpen className="h-4 w-4 text-ika-oranye" /> Tryout</span>
+          {diperbarui && <p className="mt-6 text-xs text-ika-muted">Data diperbarui {diperbarui}</p>}
+        </div>
+
+        <div className="relative mx-auto aspect-square w-full max-w-[30rem]" aria-hidden="true">
+          <Cincin className="absolute left-[4%] top-[6%] h-[26%] w-[26%] animate-[spin_40s_linear_infinite] motion-reduce:animate-none" tebal={30} />
+          <div className="absolute right-[2%] top-[10%] grid h-[74%] w-[74%] place-items-center rounded-full rounded-bl-none bg-ika-surface">
+            <IlusKompas className="w-[78%]" />
           </div>
+          <div className="absolute bottom-[14%] left-[12%] h-6 w-6 rounded-full bg-ika-kuning" />
+          <div className="absolute right-[6%] top-[2%] h-3 w-3 rounded-full bg-ika-oranye" />
+          <Gelembung className="left-0 top-[56%] rounded-bl-sm" warna="text-ika-merah" judul="Target SKD">
+            Skor berapa yang biasanya lolos ke SKB?
+          </Gelembung>
+          <Gelembung className="right-0 top-0 rounded-br-sm" warna="text-ika-oranye" judul="Peta formasi">
+            Instansi mana yang buka kursi buat Ilkom?
+          </Gelembung>
+          <Gelembung className="bottom-[2%] right-[6%] rounded-tl-sm" warna="text-ika-ink" judul="Tryout SKD">
+            Latihan terus sampai tembus target.
+          </Gelembung>
         </div>
       </div>
     </header>
@@ -77,17 +80,16 @@ function Pembuka({ diperbarui }) {
 function PembukaRingkas() {
   return (
     <header className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
-      <Link
-        to="/cpns"
-        className="relative flex items-center gap-4 overflow-hidden rounded-3xl px-5 py-4 text-white transition hover:brightness-105 sm:px-6"
-        style={{ background: BIRU }}
-      >
-        <div className="pointer-events-none absolute inset-0" style={TITIK} aria-hidden="true" />
-        <IlusKompas className="relative h-12 w-14 shrink-0" />
-        <div className="relative">
-          <p className="font-display text-2xl font-medium leading-none"><span className="text-ika-kuning">KOM</span>pas ASN</p>
-          <p className="mt-1 text-sm text-white/75">Penunjuk arah alumni Ilkom menuju kursi ASN</p>
-        </div>
+      <Link to="/cpns" className="group inline-flex items-center gap-4">
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full rounded-bl-none bg-ika-surface">
+          <IlusKompas className="w-11" />
+        </span>
+        <span>
+          <span className="block font-display text-2xl font-medium leading-none text-ika-ink">
+            <span className="text-ika-merah">KOM</span>pas ASN
+          </span>
+          <span className="mt-1 block text-sm text-ika-muted group-hover:text-ika-ink">Penunjuk arah alumni Ilkom menuju kursi ASN</span>
+        </span>
       </Link>
     </header>
   );
@@ -99,7 +101,7 @@ export function CpnsHeader({ diperbarui }) {
   return (
     <>
       {beranda ? <Pembuka diperbarui={diperbarui} /> : <PembukaRingkas />}
-      <nav className="sticky top-16 z-40 mt-6 border-y border-white/8 bg-stone-950/90 backdrop-blur-md" aria-label="Menu KOMpas ASN">
+      <nav className="sticky top-16 z-40 mt-6 border-y border-ika-line bg-ika-bg/90 backdrop-blur-md" aria-label="Menu KOMpas ASN">
         <div className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6">
           {TABS.map((t) => (
             <NavLink
@@ -108,7 +110,7 @@ export function CpnsHeader({ diperbarui }) {
               end={t.end}
               className={({ isActive }) =>
                 `inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  isActive ? "bg-ika-kuning text-[#1f1d1a]" : "text-stone-400 hover:bg-white/5 hover:text-stone-100"
+                  isActive ? "bg-ika-merah text-[#fff]" : "text-ika-muted hover:bg-ika-surface hover:text-ika-ink"
                 }`
               }
             >
@@ -127,17 +129,17 @@ export function Section({ icon: Icon, title, desc, children, foot, id }) {
     <section id={id} className="mb-16 scroll-mt-32">
       <div className="mb-5 flex items-start gap-3">
         {Icon && (
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ika-biru/12 text-ika-biru">
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full rounded-bl-none bg-ika-surface text-ika-merah">
             <Icon className="h-5 w-5" />
           </div>
         )}
         <div>
-          <h2 className="font-display text-2xl font-medium tracking-[-0.01em] text-stone-100">{title}</h2>
-          {desc && <p className="mt-1 text-sm text-stone-500">{desc}</p>}
+          <h2 className="font-display text-2xl font-medium tracking-[-0.01em] text-ika-ink sm:text-[1.75rem]">{title}</h2>
+          {desc && <p className="mt-1 text-sm text-ika-muted">{desc}</p>}
         </div>
       </div>
       {children}
-      {foot && <p className="mt-3 text-xs text-stone-600">{foot}</p>}
+      {foot && <p className="mt-3 text-xs text-ika-muted/80">{foot}</p>}
     </section>
   );
 }
@@ -169,7 +171,7 @@ export function Pilih({ value, onChange, options, label }) {
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-lg border border-white/10 bg-stone-900 px-3 py-2 text-sm text-stone-300 focus:border-amber-500/50 focus:outline-none"
+      className="w-full rounded-xl border border-ika-line bg-ika-bg px-3 py-2.5 text-sm text-ika-ink focus:border-ika-merah/60 focus:outline-none"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>{o.label}</option>
@@ -216,7 +218,7 @@ export function PilihKategori({ value, onChange }) {
           onClick={() => onChange(k.id)}
           title={k.desc}
           className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-            value === k.id ? "bg-amber-500 text-ink" : "bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-white"
+            value === k.id ? "bg-ika-merah text-[#fff]" : "bg-ika-bg text-ika-muted ring-1 ring-ika-line hover:text-ika-ink"
           }`}
         >
           {k.label}

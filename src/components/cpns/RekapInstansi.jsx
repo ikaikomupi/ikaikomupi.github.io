@@ -64,9 +64,9 @@ export default function RekapInstansi() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-white/8">
+      <div className="overflow-x-auto rounded-3xl border border-ika-line">
         <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="bg-stone-900 text-xs text-stone-500">
+          <thead className="bg-ika-surface text-xs text-ika-muted">
             <tr>
               <th className="px-4 py-3 font-medium">Instansi</th>
               <th className="px-4 py-3 text-right font-medium">Peserta</th>
@@ -76,25 +76,25 @@ export default function RekapInstansi() {
               <th className="px-4 py-3 text-right font-medium">Nilai akhir min. lulus</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-ika-line">
             {rows.map((r) => (
               <tr key={r.instansi} className="hover:bg-white/[0.02]">
                 <td className="px-4 py-3">
-                  <p className="font-medium text-stone-200">{r.singkat}</p>
-                  <p className="text-xs text-stone-500">{r.instansi}</p>
+                  <p className="font-medium text-ika-ink">{r.singkat}</p>
+                  <p className="text-xs text-ika-muted">{r.instansi}</p>
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums text-stone-300">{r.peserta.toLocaleString("id-ID")}</td>
+                <td className="px-4 py-3 text-right tabular-nums text-ika-ink/85">{r.peserta.toLocaleString("id-ID")}</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <div className="h-2 w-24 rounded-full bg-stone-800">
-                      <div className="h-2 rounded-full bg-amber-500" style={{ width: `${(r.pLulus / maxLulus) * 100}%` }} />
+                    <div className="h-2 w-24 rounded-full bg-ika-line">
+                      <div className="h-2 rounded-full bg-ika-oranye" style={{ width: `${(r.pLulus / maxLulus) * 100}%` }} />
                     </div>
-                    <span className="tabular-nums text-stone-200">{fmtPct(r.pLulus)}</span>
+                    <span className="tabular-nums text-ika-ink">{fmtPct(r.pLulus)}</span>
                   </div>
                 </td>
-                <td className={`px-4 py-3 text-right tabular-nums ${r.pGugur >= 20 ? "text-rose-400" : "text-stone-400"}`}>{fmtPct(r.pGugur)}</td>
-                <td className="px-4 py-3 text-right tabular-nums text-stone-300">{r.skd_rata.toLocaleString("id-ID")}</td>
-                <td className="px-4 py-3 text-right tabular-nums text-stone-300">{r.nilai_akhir_min_lulus.toLocaleString("id-ID")}</td>
+                <td className={`px-4 py-3 text-right tabular-nums ${r.pGugur >= 20 ? "text-rose-400" : "text-ika-muted"}`}>{fmtPct(r.pGugur)}</td>
+                <td className="px-4 py-3 text-right tabular-nums text-ika-ink/85">{r.skd_rata.toLocaleString("id-ID")}</td>
+                <td className="px-4 py-3 text-right tabular-nums text-ika-ink/85">{r.nilai_akhir_min_lulus.toLocaleString("id-ID")}</td>
               </tr>
             ))}
           </tbody>
@@ -102,8 +102,8 @@ export default function RekapInstansi() {
       </div>
 
       {gugurTinggi.length > 0 && (
-        <p className="mt-3 text-sm text-stone-400">
-          <strong className="text-stone-200">Perhatikan:</strong>{" "}
+        <p className="mt-3 text-sm text-ika-muted">
+          <strong className="text-ika-ink">Perhatikan:</strong>{" "}
           {gugurTinggi.map((r) => `${r.singkat} (${fmtPct(r.pGugur)})`).join(", ")} punya banyak peserta yang gugur karena tidak memenuhi syarat tahapan SKB
           atau mengundurkan diri, bukan karena kalah peringkat. Cek tes tambahan instansi ini, misalnya psikotes, sebelum mendaftar.
         </p>

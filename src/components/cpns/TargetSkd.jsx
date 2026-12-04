@@ -33,10 +33,10 @@ export default function TargetSkd({ kategori }) {
       {wilayah.length > 0 && (
         <div className="mb-4 grid gap-3 sm:grid-cols-3">
           {wilayah.map((w) => (
-            <div key={w.nama} className="rounded-2xl border border-white/8 bg-stone-900 p-4">
-              <p className="text-xs text-stone-500">{LABEL_WILAYAH[w.nama] || w.nama}</p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-amber-400">{w.skd_rata_pemenang}</p>
-              <p className="text-xs text-stone-500">target aman · minimum {w.skd_min_pemenang} · {w.pct_kosong}% kursi kosong</p>
+            <div key={w.nama} className="rounded-3xl bg-ika-surface p-4">
+              <p className="text-xs text-ika-muted">{LABEL_WILAYAH[w.nama] || w.nama}</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-ika-oranye">{w.skd_rata_pemenang}</p>
+              <p className="text-xs text-ika-muted">target aman · minimum {w.skd_min_pemenang} · {w.pct_kosong}% kursi kosong</p>
             </div>
           ))}
         </div>
@@ -57,9 +57,9 @@ export default function TargetSkd({ kategori }) {
           />
         </div>
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-white/8">
+      <div className="overflow-x-auto rounded-3xl border border-ika-line">
         <table className="w-full min-w-[680px] text-left text-sm">
-          <thead className="bg-stone-900 text-xs text-stone-500">
+          <thead className="bg-ika-surface text-xs text-ika-muted">
             <tr>
               <th className="px-4 py-3 font-medium">Instansi</th>
               <th className="px-4 py-3 text-right font-medium">Kursi</th>
@@ -69,21 +69,21 @@ export default function TargetSkd({ kategori }) {
               <th className="px-4 py-3 text-right font-medium">Target aman</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-ika-line">
             {kl.map((r) => (
               <tr key={r.nama} className="hover:bg-white/[0.02]">
-                <td className="px-4 py-3 font-medium text-stone-200">{r.nama}</td>
-                <td className="px-4 py-3 text-right tabular-nums text-stone-300">{r.kursi}</td>
-                <td className={`px-4 py-3 text-right tabular-nums ${r.pct_kosong >= 20 ? "text-emerald-400" : "text-stone-400"}`}>{r.pct_kosong}%</td>
-                <td className={`px-4 py-3 text-right tabular-nums ${r.pct_gugur >= 20 ? "text-rose-400" : "text-stone-400"}`}>{r.pct_gugur}%</td>
-                <td className="px-4 py-3 text-right tabular-nums text-stone-300">{r.skd_min_pemenang}</td>
-                <td className="px-4 py-3 text-right font-semibold tabular-nums text-stone-100">{r.skd_rata_pemenang}</td>
+                <td className="px-4 py-3 font-medium text-ika-ink">{r.nama}</td>
+                <td className="px-4 py-3 text-right tabular-nums text-ika-ink/85">{r.kursi}</td>
+                <td className={`px-4 py-3 text-right tabular-nums ${r.pct_kosong >= 20 ? "text-emerald-400" : "text-ika-muted"}`}>{r.pct_kosong}%</td>
+                <td className={`px-4 py-3 text-right tabular-nums ${r.pct_gugur >= 20 ? "text-rose-400" : "text-ika-muted"}`}>{r.pct_gugur}%</td>
+                <td className="px-4 py-3 text-right tabular-nums text-ika-ink/85">{r.skd_min_pemenang}</td>
+                <td className="px-4 py-3 text-right font-semibold tabular-nums text-ika-ink">{r.skd_rata_pemenang}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-stone-500">Instansi dengan 1–3 kursi punya angka yang sangat dipengaruhi satu-dua orang. Baca bersama jumlah kursinya.</p>
+      <p className="mt-2 text-xs text-ika-muted">Instansi dengan 1–3 kursi punya angka yang sangat dipengaruhi satu-dua orang. Baca bersama jumlah kursinya.</p>
     </Section>
   );
 }
