@@ -12,9 +12,19 @@ const sertifikat = [
     peringkat: "A",
     keputusan: "5152/SK/BAN-PT/Ak.Ppj/S/VII/2024",
     berlaku: "31 Juli 2024 – 31 Juli 2029",
-    aktif: true,
+    sampai: "2029-07-31",
     w: 1287,
     h: 910,
+  },
+  {
+    slug: "akreditasi-upi-2022",
+    untuk: "Universitas Pendidikan Indonesia (institusi)",
+    peringkat: "Unggul",
+    keputusan: "288/SK/BAN-PT/AK-ISK/PT/VI/2022",
+    berlaku: "27 Juni 2022 – 21 Desember 2026",
+    sampai: "2026-12-21",
+    w: 1286,
+    h: 909,
   },
   {
     slug: "akreditasi-prodi-ilkom-2019",
@@ -22,6 +32,7 @@ const sertifikat = [
     peringkat: "A",
     keputusan: "2682/SK/BAN-PT/Akred/S/VII/2019",
     berlaku: "30 Juli 2019 – 30 Juli 2024",
+    sampai: "2024-07-30",
     w: 2048,
     h: 1448,
   },
@@ -31,6 +42,7 @@ const sertifikat = [
     peringkat: "B",
     keputusan: "275/SK/BAN-PT/Akred/S/VIII/2014",
     berlaku: "9 Agustus 2014 – 8 Agustus 2019",
+    sampai: "2019-08-08",
     w: 2048,
     h: 1583,
   },
@@ -40,6 +52,7 @@ const sertifikat = [
     peringkat: "A",
     keputusan: "2990/SK/BAN-PT/Akred/PT/XII/2016",
     berlaku: "20 Desember 2016 – 20 Desember 2021",
+    sampai: "2021-12-20",
     w: 2048,
     h: 1583,
   },
@@ -47,7 +60,10 @@ const sertifikat = [
 
 const url = (s, ext) => `/dokumen/akreditasi/${s.slug}.${ext}`;
 
-function Kartu({ s }) {
+// Status dihitung dari tanggal akhir (WIB), jadi label Berlaku/Arsip berganti sendiri saat masa berlaku habis.
+const masihBerlaku = (s) => new Date() <= new Date(`${s.sampai}T23:59:59+07:00`);
+
+function Kartu({ s, aktif }) {
   const nama = `Sertifikat Akreditasi ${s.peringkat} – ${s.untuk}`;
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl bg-ika-surface ring-1 ring-ika-line">
@@ -63,18 +79,18 @@ function Kartu({ s }) {
       </a>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ika-merah font-display text-xl font-semibold text-[#fff]">
+          <span className="grid h-11 min-w-11 shrink-0 place-items-center rounded-full bg-ika-merah px-3 font-display text-xl font-semibold text-[#fff]">
             {s.peringkat}
           </span>
           <h2 className="font-display text-xl leading-snug text-ika-ink">{s.untuk}</h2>
         </div>
         <span
           className={`mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-ika-ink ring-1 ${
-            s.aktif ? "bg-ika-kuning/20 ring-ika-kuning/60" : "bg-ika-bg ring-ika-line"
+            aktif ? "bg-ika-kuning/20 ring-ika-kuning/60" : "bg-ika-bg ring-ika-line"
           }`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${s.aktif ? "bg-ika-merah" : "bg-ika-muted"}`} />
-          {s.aktif ? "Berlaku saat ini" : "Arsip, masa berlaku sudah berakhir"}
+          <span className={`h-1.5 w-1.5 rounded-full ${aktif ? "bg-ika-merah" : "bg-ika-muted"}`} />
+          {aktif ? "Berlaku saat ini" : "Arsip, masa berlaku sudah berakhir"}
         </span>
         <dl className="mt-5 space-y-3 text-sm">
           <div>
@@ -104,6 +120,8 @@ function Kartu({ s }) {
 }
 
 export default function AkreditasiPage() {
+  const berlaku = sertifikat.filter(masihBerlaku);
+  const arsip = sertifikat.filter((s) => !masihBerlaku(s));
   return (
     <div className="bg-ika-bg font-body text-ika-ink antialiased">
       <header className="mx-auto max-w-6xl px-4 pb-12 pt-32 sm:px-6 md:pb-16 md:pt-40">
@@ -117,16 +135,29 @@ export default function AkreditasiPage() {
       </header>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 md:pb-24">
-        <div className="grid gap-6 md:grid-cols-2">
-          {sertifikat.map((s) => (
-            <Kartu key={s.slug} s={s} />
+        {berlaku.length > 0 && (
+          <>
+            <h2 className="font-display text-2xl text-ika-ink sm:text-3xl">Berlaku saat ini</h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {berlaku.map((s) => (
+                <Kartu key={s.slug} s={s} aktif />
+              ))}
+            </div>
+          </>
+        )}
+
+        <h2 className="mt-16 font-display text-2xl text-ika-ink sm:text-3xl">Arsip</h2>
+        <p className="mt-2 max-w-2xl text-[15px] text-ika-muted">Untuk lulusan yang wisuda saat sertifikat ini masih berlaku.</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {arsip.map((s) => (
+            <Kartu key={s.slug} s={s} aktif={false} />
           ))}
         </div>
 
         <p className="mt-10 max-w-3xl rounded-2xl bg-ika-kuning/20 px-5 py-4 text-[15px] leading-relaxed text-ika-ink ring-1 ring-ika-kuning/60">
-          Pakai sertifikat yang masa berlakunya mencakup tanggal kelulusanmu. Sertifikat 2024 ditandatangani secara elektronik
-          (BSrE, BSSN) dan keasliannya bisa dicek lewat kode QR di sertifikat. Sertifikat arsip disediakan untuk lulusan angkatan
-          sebelumnya.
+          Pakai sertifikat yang masa berlakunya mencakup tanggal kelulusanmu. Sertifikat BAN-PT terbaru memuat kode QR
+          untuk mengecek keasliannya. Sertifikat institusi UPI berlaku sampai 21 Desember 2026; sertifikat penggantinya akan kami
+          pasang di sini begitu tersedia.
         </p>
       </section>
 
