@@ -1,51 +1,118 @@
-import { NavLink } from "react-router-dom";
-import { AlertTriangle } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import {
+  AlertTriangle, LayoutDashboard, Sparkles, BookOpen, Send, ClipboardCheck, Wallet, FileText, ArrowRight, Crosshair, MapPinned, Timer,
+} from "lucide-react";
+import { IlusKompas } from "../beranda/Ilustrasi";
 
 export const TABS = [
-  { to: "/cpns", label: "Ringkasan", end: true },
-  { to: "/cpns/rekomendasi", label: "Rekomendasi" },
-  { to: "/cpns/belajar", label: "Belajar" },
-  { to: "/cpns/lapor", label: "Lapor Hasil" },
-  { to: "/cpns/skb", label: "Persiapan SKB" },
-  { to: "/cpns/gaji", label: "Gaji & Tukin" },
-  { to: "/cpns/metodologi", label: "Metodologi" },
+  { to: "/cpns", label: "Ringkasan", end: true, icon: LayoutDashboard },
+  { to: "/cpns/rekomendasi", label: "Rekomendasi", icon: Sparkles },
+  { to: "/cpns/belajar", label: "Belajar", icon: BookOpen },
+  { to: "/cpns/lapor", label: "Lapor Hasil", icon: Send },
+  { to: "/cpns/skb", label: "Persiapan SKB", icon: ClipboardCheck },
+  { to: "/cpns/gaji", label: "Gaji & Tukin", icon: Wallet },
+  { to: "/cpns/metodologi", label: "Metodologi", icon: FileText },
 ];
 
-export function CpnsHeader({ diperbarui }) {
+// Latar biru bertitik ala portal seleksi CPNS. Selalu biru di dua tema, jadi teks di atasnya putih.
+const BIRU = "linear-gradient(150deg, #4b8fd2 0%, #3373b4 45%, #1f4f86 100%)";
+const TITIK = {
+  backgroundImage: "radial-gradient(rgba(255,255,255,0.22) 1.6px, transparent 2px)",
+  backgroundSize: "14px 14px",
+  WebkitMaskImage: "radial-gradient(ellipse 70% 90% at 78% 40%, #000 15%, transparent 70%)",
+  maskImage: "radial-gradient(ellipse 70% 90% at 78% 40%, #000 15%, transparent 70%)",
+};
+
+function Pembuka({ diperbarui }) {
+  const chip = "absolute flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-sm font-semibold text-[#1f1d1a] shadow-[0_14px_30px_-12px_rgba(0,0,0,0.5)]";
   return (
-    <>
-      <div className="relative overflow-hidden border-b border-white/8 px-6 pb-8 pt-14 text-center">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
-        />
-        <div className="relative mx-auto max-w-2xl">
-          <span className="mb-4 inline-block rounded-full bg-amber-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400">
-            IKA IKOM UPI
-          </span>
-          <h1 className="mb-4 text-4xl font-bold text-stone-100">
-            <span className="text-amber-400">KOM</span>pas ASN
-          </h1>
-          <p className="text-base leading-relaxed text-stone-400">
-            Penunjuk arah alumni S-1 Ilmu Komunikasi UPI milih formasi CPNS pakai data: kuota,
-            persaingan, dan skor yang biasanya lolos ke SKB.
-          </p>
-          {diperbarui && <p className="mt-4 text-xs text-stone-600">Data diperbarui {diperbarui}</p>}
+    <header className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
+      <div className="relative overflow-hidden rounded-[2rem] text-white" style={{ background: BIRU }}>
+        <div className="pointer-events-none absolute inset-0" style={TITIK} aria-hidden="true" />
+        <div className="relative grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:p-12">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-medium text-white ring-1 ring-white/20">
+              <span className="h-2 w-2 rounded-full bg-ika-kuning" />
+              IKA IKOM UPI · Seleksi CPNS
+            </p>
+            <h1 className="mt-5 font-display text-5xl font-medium leading-none tracking-[-0.02em] sm:text-6xl">
+              <span className="text-ika-kuning">KOM</span>pas ASN
+            </h1>
+            <p className="mt-4 font-display text-2xl italic leading-snug text-white/90 sm:text-[1.7rem]">
+              Penunjuk arah alumni Ilkom menuju kursi ASN.
+            </p>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/80 sm:text-base">
+              Pilih formasi CPNS pakai data, bukan tebakan: kuota, ketatnya persaingan, dan skor SKD yang biasanya lolos sampai SKB.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/cpns/rekomendasi"
+                className="inline-flex items-center gap-2 rounded-full bg-ika-kuning px-5 py-3 text-[15px] font-semibold text-[#1f1d1a] transition hover:brightness-105"
+              >
+                Cari formasi buat skormu <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </Link>
+              <Link
+                to="/cpns/belajar"
+                className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold text-white ring-1 ring-white/45 transition hover:bg-white/10"
+              >
+                <Timer className="h-4 w-4" /> Latihan tryout SKD
+              </Link>
+            </div>
+            {diperbarui && <p className="mt-6 text-xs text-white/65">Data diperbarui {diperbarui}</p>}
+          </div>
+          <div className="relative mx-auto hidden w-full max-w-[22rem] sm:block" aria-hidden="true">
+            <div className="absolute inset-[6%] rounded-full bg-white/12 ring-1 ring-white/20" />
+            <div className="absolute inset-[18%] rounded-full bg-white/10" />
+            <IlusKompas className="relative w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]" />
+            <span className={`${chip} -left-2 top-[8%] -rotate-3`}><Crosshair className="h-4 w-4 text-ika-merah" /> Target SKD</span>
+            <span className={`${chip} -right-1 top-[42%] rotate-2`}><MapPinned className="h-4 w-4 text-[#2563a8]" /> Peta formasi</span>
+            <span className={`${chip} bottom-[4%] left-[10%] -rotate-1`}><BookOpen className="h-4 w-4 text-ika-oranye" /> Tryout</span>
+          </div>
         </div>
       </div>
-      <nav className="sticky top-16 z-40 border-b border-white/8 bg-stone-950/90 backdrop-blur-md" aria-label="Menu KOMpas ASN">
-        <div className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 sm:px-6">
+    </header>
+  );
+}
+
+function PembukaRingkas() {
+  return (
+    <header className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
+      <Link
+        to="/cpns"
+        className="relative flex items-center gap-4 overflow-hidden rounded-3xl px-5 py-4 text-white transition hover:brightness-105 sm:px-6"
+        style={{ background: BIRU }}
+      >
+        <div className="pointer-events-none absolute inset-0" style={TITIK} aria-hidden="true" />
+        <IlusKompas className="relative h-12 w-14 shrink-0" />
+        <div className="relative">
+          <p className="font-display text-2xl font-medium leading-none"><span className="text-ika-kuning">KOM</span>pas ASN</p>
+          <p className="mt-1 text-sm text-white/75">Penunjuk arah alumni Ilkom menuju kursi ASN</p>
+        </div>
+      </Link>
+    </header>
+  );
+}
+
+export function CpnsHeader({ diperbarui }) {
+  const { pathname } = useLocation();
+  const beranda = pathname.replace(/\/+$/, "") === "/cpns";
+  return (
+    <>
+      {beranda ? <Pembuka diperbarui={diperbarui} /> : <PembukaRingkas />}
+      <nav className="sticky top-16 z-40 mt-6 border-y border-white/8 bg-stone-950/90 backdrop-blur-md" aria-label="Menu KOMpas ASN">
+        <div className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6">
           {TABS.map((t) => (
             <NavLink
               key={t.to}
               to={t.to}
               end={t.end}
               className={({ isActive }) =>
-                `shrink-0 border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
-                  isActive ? "border-amber-500 text-amber-400" : "border-transparent text-stone-400 hover:text-stone-100"
+                `inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  isActive ? "bg-ika-kuning text-[#1f1d1a]" : "text-stone-400 hover:bg-white/5 hover:text-stone-100"
                 }`
               }
             >
+              <t.icon className="h-4 w-4" />
               {t.label}
             </NavLink>
           ))}
@@ -55,17 +122,17 @@ export function CpnsHeader({ diperbarui }) {
   );
 }
 
-export function Section({ icon: Icon, title, desc, children, foot }) {
+export function Section({ icon: Icon, title, desc, children, foot, id }) {
   return (
-    <section className="mb-14">
+    <section id={id} className="mb-16 scroll-mt-32">
       <div className="mb-5 flex items-start gap-3">
         {Icon && (
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ika-biru/12 text-ika-biru">
             <Icon className="h-5 w-5" />
           </div>
         )}
         <div>
-          <h2 className="text-xl font-semibold text-stone-100">{title}</h2>
+          <h2 className="font-display text-2xl font-medium tracking-[-0.01em] text-stone-100">{title}</h2>
           {desc && <p className="mt-1 text-sm text-stone-500">{desc}</p>}
         </div>
       </div>

@@ -14,6 +14,8 @@
   --color-ika-oranye: #ef7a3c;
   --color-ika-kuning: #f5c331;
   --color-ika-emas: #d2ac5a;
+  /* Aksen biru khusus KOMpas ASN (nuansa seleksi CPNS). */
+  --color-ika-biru: #5b9be0;
 }
 :root[data-theme="light"] {
   --color-ika-bg: #ffffff;
@@ -25,6 +27,7 @@
   --color-ika-oranye: #e0601f;
   --color-ika-kuning: #f0b90b;
   --color-ika-emas: #b8913a;
+  --color-ika-biru: #2563a8;
 }
 :root[data-theme="light"] [data-theme="dark"] {
   --color-ika-bg: #15120f;
@@ -36,6 +39,7 @@
   --color-ika-oranye: #ef7a3c;
   --color-ika-kuning: #f5c331;
   --color-ika-emas: #d2ac5a;
+  --color-ika-biru: #5b9be0;
 }
 /* Logo: putih di mode gelap, berwarna di mode terang. */
 .logo-warna { display: none; }

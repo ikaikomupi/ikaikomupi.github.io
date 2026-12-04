@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Lightbulb, Search, MapPin, Building2, Landmark, Target, TrendingDown, Map as MapIcon } from "lucide-react";
+import { Lightbulb, Search, MapPin, Building2, Landmark, Target, TrendingDown, Map as MapIcon, Crosshair, BookOpen, ArrowRight, Info, SlidersHorizontal, Database } from "lucide-react";
 import { useCpnsData, persaingan, riwayat, rentang, teksRentang, tahunTerbaru, JENIS_FORMASI, fmtRasio, namaProvinsi, temuan, wilayahOf, useJson } from "../../lib/cpns";
-import { Section, Badge, Stat, Pilih, Peringatan, Memuat, PilihKategori, Pill } from "./ui";
+import { Section, Badge, Pilih, Memuat, PilihKategori, Pill } from "./ui";
 import { Peta, Batang, Scatter } from "./charts";
 import TargetSkd from "./TargetSkd";
 import RekapInstansi from "./RekapInstansi";
@@ -13,6 +13,70 @@ const JABAR_2024 = [
   { kursi: 2, jabatan: "Pranata Humas Ahli Pertama", detail: "Dinas Pendidikan dan BKD: 219 pelamar, skor min. ke SKB 416–429." },
   { kursi: 1, jabatan: "Arsiparis Ahli Pertama · Dinas ESDM", detail: "125 pelamar, skor min. ke SKB 431." },
 ];
+
+// Tiga jalan masuk untuk yang baru datang: tahu target, cari formasi, lalu latihan.
+const JALUR = [
+  { no: 1, judul: "Kenali target skormu", isi: "SKD rata-rata pemenang per instansi dan wilayah.", ke: "#target-skd", icon: Crosshair },
+  { no: 2, judul: "Cari formasi yang pas", isi: "Saring kuota, persaingan, dan lokasi penempatan.", ke: "#daftar-formasi", icon: Search },
+  { no: 3, judul: "Latihan sampai tembus", isi: "Materi, latihan per modul, dan tryout SKD.", ke: "/cpns/belajar", icon: BookOpen },
+];
+
+function JalurCepat() {
+  const kls = "group flex h-full items-start gap-4 rounded-3xl border border-white/8 bg-stone-900 p-5 transition hover:border-ika-biru/40 hover:bg-stone-800/60";
+  const isi = (j) => (
+    <>
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ika-biru font-display text-lg font-semibold text-white">{j.no}</span>
+      <span className="min-w-0">
+        <span className="flex items-center gap-2 font-semibold text-stone-100">
+          {j.judul}
+          <ArrowRight className="h-4 w-4 text-stone-500 transition group-hover:translate-x-0.5 group-hover:text-ika-biru" />
+        </span>
+        <span className="mt-1 block text-sm text-stone-400">{j.isi}</span>
+      </span>
+    </>
+  );
+  return (
+    <div className="mb-12">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">Mulai dari sini</p>
+      <ol className="grid gap-3 md:grid-cols-3">
+        {JALUR.map((j) => (
+          <li key={j.no}>
+            {j.ke.startsWith("#") ? (
+              <a href={j.ke} className={kls}>{isi(j)}</a>
+            ) : (
+              <Link to={j.ke} className={kls}>{isi(j)}</Link>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Angka({ label, value, sub, sorot }) {
+  return (
+    <div
+      className={`rounded-3xl p-5 ${sorot ? "text-white" : "border border-white/8 bg-stone-900"}`}
+      style={sorot ? { background: "linear-gradient(150deg, #4b8fd2 0%, #3373b4 50%, #1f4f86 100%)" } : undefined}
+    >
+      <p className={`text-xs font-medium ${sorot ? "text-white/80" : "text-stone-500"}`}>{label}</p>
+      <p className={`mt-1 font-display text-4xl font-medium tabular-nums ${sorot ? "text-white" : "text-stone-100"}`}>{value}</p>
+      {sub && <p className={`mt-1 text-xs ${sorot ? "text-white/75" : "text-stone-500"}`}>{sub}</p>}
+    </div>
+  );
+}
+
+function PemisahData() {
+  return (
+    <div className="mb-10 mt-4 flex items-center gap-4">
+      <span className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-stone-300 ring-1 ring-white/8">
+        <Database className="h-4 w-4 text-ika-biru" /> Data lengkap
+      </span>
+      <span className="h-px flex-1 bg-white/8" />
+      <span className="hidden text-xs text-stone-500 sm:block">Instansi, rekap hasil, dan daftar semua formasi</span>
+    </div>
+  );
+}
 
 function rekap(rows) {
   const kursi = rows.reduce((s, f) => s + f.kuota, 0);
@@ -30,7 +94,7 @@ function rekap(rows) {
 function KartuWilayah({ judul, r, total }) {
   const pct = total ? Math.round((r.kursi / total) * 100) : 0;
   return (
-    <div className="rounded-2xl border border-white/8 bg-stone-900 p-5">
+    <div className="rounded-3xl border border-white/8 bg-stone-900 p-5">
       <div className="mb-3 flex items-baseline justify-between">
         <h3 className="font-semibold text-stone-100">{judul}</h3>
         <span className="text-sm tabular-nums text-amber-400">{pct}% kursi</span>
@@ -148,46 +212,64 @@ export default function Ringkasan() {
 
   return (
     <>
-      <Peringatan>
-        <strong>Data asli CPNS 2024</strong> dari hasil integrasi SKD-SKB 14 instansi pusat dan Pemprov Jawa Barat. Belum mencakup K/L dan pemda lain,
-        jadi formasi yang tidak ada di sini belum tentu tidak menerima Ilmu Komunikasi.
-      </Peringatan>
+      <JalurCepat />
 
-      <div className="mb-8 space-y-3 rounded-2xl border border-white/8 bg-stone-900/60 p-4">
-        <PilihKategori value={kategori} onChange={setKategori} />
-        <div className="grid gap-2 sm:grid-cols-3">
-          <Pilih label="Tahun" value={tahun} onChange={setTahun} options={[{ value: "Semua", label: "Semua tahun" }, ...tahunList.map((t) => ({ value: String(t), label: `Seleksi ${t}` }))]} />
-          <Pilih label="Jenis formasi" value={jenisFormasi} onChange={setJenisFormasi} options={[{ value: "Semua", label: "Semua jenis formasi" }, ...JENIS_FORMASI.map((j) => ({ value: j, label: `Formasi ${j}` }))]} />
-          <Pilih label="Jenis instansi" value={jenisInstansi} onChange={setJenisInstansi} options={[{ value: "Semua", label: "K/L & pemda" }, { value: "Pusat", label: "Kementerian/Lembaga" }, { value: "Daerah", label: "Pemerintah daerah" }]} />
-
+      <div className="mb-8 rounded-3xl border border-white/8 bg-stone-900/60 p-5">
+        <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-stone-200">
+          <SlidersHorizontal className="h-4 w-4 text-ika-biru" /> Saring data
+          <span className="font-normal text-stone-500">· semua angka di halaman ini ikut filter ini</span>
         </div>
-        <p className="text-xs text-stone-500">
-          Semua formasi di sini menerima <strong className="text-stone-300">S-1 Ilmu Komunikasi</strong> (kategori S-2 ke atas: lulusan S-2). Nama jurusan di ijazah harus persis sama dengan lampiran formasi.
-        </p>
+        <div className="space-y-3">
+          <PilihKategori value={kategori} onChange={setKategori} />
+          <div className="grid gap-2 sm:grid-cols-3">
+            <Pilih label="Tahun" value={tahun} onChange={setTahun} options={[{ value: "Semua", label: "Semua tahun" }, ...tahunList.map((t) => ({ value: String(t), label: `Seleksi ${t}` }))]} />
+            <Pilih label="Jenis formasi" value={jenisFormasi} onChange={setJenisFormasi} options={[{ value: "Semua", label: "Semua jenis formasi" }, ...JENIS_FORMASI.map((j) => ({ value: j, label: `Formasi ${j}` }))]} />
+            <Pilih label="Jenis instansi" value={jenisInstansi} onChange={setJenisInstansi} options={[{ value: "Semua", label: "K/L & pemda" }, { value: "Pusat", label: "Kementerian/Lembaga" }, { value: "Daerah", label: "Pemerintah daerah" }]} />
+          </div>
+        </div>
+        <div className="mt-4 flex items-start gap-2.5 border-t border-white/6 pt-4 text-xs leading-relaxed text-stone-400">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-ika-biru" />
+          <p>
+            <strong className="text-stone-200">Data asli CPNS 2024</strong> dari hasil integrasi SKD-SKB 14 instansi pusat dan Pemprov Jawa Barat. Belum
+            mencakup K/L dan pemda lain, jadi formasi yang tidak ada di sini belum tentu tidak menerima Ilmu Komunikasi. Semua formasi di sini menerima{" "}
+            <strong className="text-stone-200">S-1 Ilmu Komunikasi</strong> (kategori S-2 ke atas: lulusan S-2); nama jurusan di ijazah harus persis sama dengan lampiran formasi.
+          </p>
+        </div>
       </div>
 
-      <div className="mb-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Formasi" value={semua.formasi} />
-        <Stat label="Kursi" value={semua.kursi} />
-        <Stat label="Peserta SKB" value={semua.pelamar.toLocaleString("id-ID")} />
-        <Stat label="Kursi kosong" value={semua.pctKosong != null ? `${semua.pctKosong}%` : "–"} />
+      <div className="mb-16 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Angka label="Formasi" value={semua.formasi} sub="jabatan × lokasi" />
+        <Angka label="Kursi" value={semua.kursi.toLocaleString("id-ID")} sub={`${fmtRasio(semua.perKursi)} peserta SKB per kursi`} />
+        <Angka label="Peserta SKB" value={semua.pelamar.toLocaleString("id-ID")} sub="yang lolos SKD" />
+        <Angka label="Kursi kosong" value={semua.pctKosong != null ? `${semua.pctKosong}%` : "–"} sub="tidak terisi di akhir seleksi" sorot />
       </div>
 
       {temuanList.length > 0 && (
-        <Section icon={Lightbulb} title="Temuan & rekomendasi dari data" desc="Dibaca otomatis dari pola data sesuai filter di atas. Berubah sendiri begitu datanya diperbarui.">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {temuanList.map((t) => (
-              <div key={t.judul} className="rounded-2xl border border-white/8 bg-stone-900 p-5">
-                <h3 className="font-semibold text-stone-100">{t.judul}</h3>
-                <p className="mt-1 text-sm text-stone-400">{t.isi}</p>
-                <p className="mt-3 border-t border-white/6 pt-3 text-sm text-amber-200/90">→ {t.saran}</p>
+        <Section icon={Lightbulb} title="Yang perlu kamu tahu" desc="Dibaca otomatis dari pola data sesuai filter di atas. Berubah sendiri begitu datanya diperbarui.">
+          <div className="grid gap-3 md:grid-cols-2">
+            {temuanList.map((t, i) => (
+              <div
+                key={t.judul}
+                className={`flex flex-col rounded-3xl p-6 ${i === 0 ? "bg-ika-biru/12 ring-1 ring-ika-biru/30 md:col-span-2" : "border border-white/8 bg-stone-900"}`}
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-display text-sm font-semibold tabular-nums text-ika-biru">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className={`font-display font-medium text-stone-100 ${i === 0 ? "text-2xl" : "text-xl"}`}>{t.judul}</h3>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-stone-400">{t.isi}</p>
+                <p className="mt-auto flex gap-2 pt-4 text-sm font-medium leading-relaxed text-stone-200">
+                  <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-ika-kuning" />
+                  {t.saran}
+                </p>
               </div>
             ))}
           </div>
         </Section>
       )}
 
-      <TargetSkd kategori={kategori} />
+      <div id="target-skd" className="scroll-mt-32">
+        <TargetSkd kategori={kategori} />
+      </div>
 
       <Section icon={MapIcon} title="Pusat, daerah Jawa, dan luar Jawa" desc="Kebanyakan pelamar ngincer Jawa dan Jakarta. Bandingin kursi kosong dan SKD pemenangnya.">
         <div className="grid gap-3 lg:grid-cols-3">
@@ -201,23 +283,58 @@ export default function Ringkasan() {
       </Section>
 
       <Section
+        icon={TrendingDown}
+        title="SKD tinggi belum tentu lolos"
+        desc="Tiap titik satu peserta SKB CPNS 2024 di formasi yang menerima Ilmu Komunikasi (ikut filter kategori). Nilai akhir gabungan SKD 40% dan SKB 60%, jadi SKB yang jeblok bisa ngegugurin SKD yang tinggi."
+      >
+        <div className="rounded-3xl border border-white/8 bg-stone-900 p-5">
+          <div className="mb-3 flex flex-wrap items-center gap-4 text-xs text-stone-400">
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Pemenang</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border border-stone-500" /> Tidak lolos</span>
+            <span className="ml-auto"><Badge asli /></span>
+          </div>
+          {titik.length ? <Scatter data={titik} /> : <p className="py-10 text-center text-sm text-stone-500">Memuat sebaran nilai…</p>}
+          <p className="mt-2 text-center text-xs text-stone-600">Sumbu tegak: nilai SKB (skala 100)</p>
+        </div>
+      </Section>
+
+      <Section
         icon={Building2}
         title="Peta sebaran kursi per provinsi"
-        desc="Ikut filter di atas. Makin pekat, makin banyak kursi. Skalanya akar kuadrat biar Jakarta nggak bikin provinsi lain kelihatan kosong."
-        foot="Peta dasar 34 provinsi (BAKOSURTANAL 1:250.000), belum memuat provinsi hasil pemekaran 2022; formasi di provinsi baru dihitung ke provinsi induknya."
+        desc="Ikut filter di atas. Makin pekat, makin banyak kursi. Klik provinsi untuk melihat daftar formasinya."
+        foot="Skala akar kuadrat biar Jakarta nggak bikin provinsi lain kelihatan kosong. Peta dasar 34 provinsi (BAKOSURTANAL 1:250.000), belum memuat provinsi hasil pemekaran 2022; formasi di provinsi baru dihitung ke provinsi induknya."
       >
-        <div className="rounded-2xl border border-white/8 bg-stone-900 p-4">
+        <div className="rounded-3xl border border-white/8 bg-stone-900 p-4">
           <Peta data={kursiProv} pilih={provinsi === "Semua" ? null : provinsi} onPilih={pilihProvinsi} />
         </div>
       </Section>
 
+      <Section
+        icon={Target}
+        title="Studi kasus: Pemprov Jawa Barat 2024"
+        desc="Data asli. Jabatan untuk S-1 Ilmu Komunikasi bukan cuma humas: ada 20 kursi."
+        foot="Sumber: rekap SKD & integrasi SKD-SKB CPNS 2024 Pemprov Jabar (BKN, via bkd.jabarprov.go.id). Jumlah jabatan adalah batas bawah karena sebagian daftar jurusan di rekap terpotong."
+      >
+        <div className="grid gap-3 md:grid-cols-3">
+          {JABAR_2024.map((j) => (
+            <div key={j.jabatan} className="rounded-3xl border border-white/8 bg-stone-900 p-5">
+              <p className="font-display text-5xl font-medium tabular-nums text-ika-kuning">{j.kursi}<span className="ml-1.5 font-body text-sm font-medium text-stone-500">kursi</span></p>
+              <h3 className="mt-3 font-semibold text-stone-100">{j.jabatan}</h3>
+              <p className="mt-1 text-sm text-stone-400">{j.detail}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <PemisahData />
+
       <Section icon={Landmark} title="Sebaran antar instansi" desc="Kementerian/lembaga mana yang paling banyak buka kursi, dan seberapa padat pelamarnya.">
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/8 bg-stone-900 p-5">
+          <div className="rounded-3xl border border-white/8 bg-stone-900 p-5">
             <h3 className="mb-4 text-sm font-semibold text-stone-200">Kementerian/Lembaga</h3>
             {kl.length ? <Batang rows={kl} /> : <p className="text-sm text-stone-500">Nggak ada formasi K/L di filter ini.</p>}
           </div>
-          <div className="rounded-2xl border border-white/8 bg-stone-900 p-5">
+          <div className="rounded-3xl border border-white/8 bg-stone-900 p-5">
             <h3 className="mb-4 text-sm font-semibold text-stone-200">Pemerintah daerah (10 teratas)</h3>
             {pemda.length ? <Batang rows={pemda} /> : <p className="text-sm text-stone-500">Nggak ada formasi pemda di filter ini.</p>}
           </div>
@@ -242,7 +359,7 @@ export default function Ringkasan() {
           <Pilih label="Provinsi" value={provinsi} onChange={setProvinsi} options={[{ value: "Semua", label: "Semua provinsi" }, ...provList.map((p) => ({ value: p, label: p }))]} />
           <Pilih label="Urutkan" value={sort} onChange={setSort} options={[{ value: "longgar", label: "Urut: paling longgar" }, { value: "kuota", label: "Urut: kuota terbanyak" }, { value: "skd", label: "Urut: SKD ke SKB terendah" }]} />
         </div>
-        <div className="overflow-x-auto rounded-2xl border border-white/8">
+        <div className="overflow-x-auto rounded-3xl border border-white/8">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="bg-stone-900 text-xs text-stone-500">
               <tr>
@@ -308,41 +425,6 @@ export default function Ringkasan() {
         <p className="mt-3 text-sm text-stone-400">
           Punya skor tryout? <Link to="/cpns/rekomendasi" className="font-medium text-amber-400 hover:text-amber-300">Lihat rekomendasi formasi buat kamu →</Link>
         </p>
-      </Section>
-
-      <Section
-        icon={Target}
-        title="Studi kasus: Pemprov Jawa Barat 2024"
-        desc="Data asli. Jabatan untuk S-1 Ilmu Komunikasi bukan cuma humas: ada 20 kursi."
-        foot="Sumber: rekap SKD & integrasi SKD-SKB CPNS 2024 Pemprov Jabar (BKN, via bkd.jabarprov.go.id). Jumlah jabatan adalah batas bawah karena sebagian daftar jurusan di rekap terpotong."
-      >
-        <div className="space-y-3">
-          {JABAR_2024.map((j) => (
-            <div key={j.jabatan} className="flex gap-5 rounded-2xl border border-white/8 bg-stone-900 p-5">
-              <span className="w-12 shrink-0 text-4xl font-bold tabular-nums text-amber-400">{j.kursi}</span>
-              <div>
-                <h3 className="font-semibold text-stone-100">{j.jabatan}</h3>
-                <p className="mt-1 text-sm text-stone-400">{j.detail}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        icon={TrendingDown}
-        title="SKD tinggi belum tentu lolos"
-        desc="Tiap titik satu peserta SKB CPNS 2024 di formasi yang menerima Ilmu Komunikasi (ikut filter kategori). Nilai akhir gabungan SKD 40% dan SKB 60%, jadi SKB yang jeblok bisa ngegugurin SKD yang tinggi."
-      >
-        <div className="rounded-2xl border border-white/8 bg-stone-900 p-5">
-          <div className="mb-3 flex flex-wrap items-center gap-4 text-xs text-stone-400">
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Pemenang</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border border-stone-500" /> Tidak lolos</span>
-            <span className="ml-auto"><Badge asli /></span>
-          </div>
-          {titik.length ? <Scatter data={titik} /> : <p className="py-10 text-center text-sm text-stone-500">Memuat sebaran nilai…</p>}
-          <p className="mt-2 text-center text-xs text-stone-600">Sumbu tegak: nilai SKB (skala 100)</p>
-        </div>
       </Section>
     </>
   );

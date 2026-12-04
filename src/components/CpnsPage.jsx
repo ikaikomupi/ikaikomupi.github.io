@@ -23,7 +23,7 @@ export default function CpnsPage() {
   return (
     <div className="min-h-screen bg-stone-950 pt-16">
       <CpnsHeader diperbarui={formatTanggal(diperbarui)} />
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <LmsProvider>
         <Suspense fallback={<Memuat />}>
           <Routes>
