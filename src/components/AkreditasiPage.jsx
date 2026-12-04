@@ -27,8 +27,8 @@ const sertifikat = [
     keputusan: "288/SK/BAN-PT/AK-ISK/PT/VI/2022",
     mulai: "2022-06-27",
     sampai: "2026-12-21",
-    w: 1286,
-    h: 909,
+    w: 1287,
+    h: 910,
   },
   {
     slug: "akreditasi-prodi-ilkom-2019",
