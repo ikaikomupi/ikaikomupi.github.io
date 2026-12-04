@@ -1,10 +1,10 @@
 // Cek format public/data/cpns/formasi.json. Jalankan: npm run cpns:cek
 import fs from "node:fs";
-import { PROVINSI } from "../../src/data/petaProvinsi.js";
 
 const file = new URL("../../public/data/cpns/formasi.json", import.meta.url);
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
-const PROV = new Set(PROVINSI.map((p) => p.nama));
+const peta = JSON.parse(fs.readFileSync(new URL("../../public/data/cpns/peta-provinsi.json", import.meta.url), "utf8"));
+const PROV = new Set(peta.provinsi.map((p) => p.nama));
 const ENUM = {
   jenis_instansi: ["Pusat", "Daerah"],
   kategori: ["Primer", "Sekunder", "S-2 ke atas"],

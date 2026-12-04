@@ -9,7 +9,7 @@ REQUIREMENTS
 
 NAVIGATE TO PROJECT FOLDER
 ---------------------------
-  cd "/Users/rafi/Documents/AIKU Website"
+  cd "/Users/rafi/Developer/AIKU Website"
 
 
 INSTALL DEPENDENCIES (first time only)
@@ -30,6 +30,18 @@ BUILD FOR PRODUCTION
   npm run build
 
   Output goes to the /dist folder.
+
+
+CEK KODE & DATA (juga dijalankan otomatis sebelum deploy)
+---------------------------------------------------------
+  npm run lint        - ESLint: cari bug umum (mis. aturan hooks React)
+  npm run cpns:cek    - cek format data KOMpas ASN
+
+
+HALAMAN BARU
+------------
+  Daftarkan judul & deskripsinya di src/lib/halaman.js. Dari situ otomatis:
+  judul tab browser, pratinjau link (WhatsApp/LinkedIn), file HTML per halaman, dan sitemap.xml.
 
 
 PREVIEW PRODUCTION BUILD LOCALLY
@@ -69,6 +81,7 @@ PROJECT STRUCTURE
     data/
       alumni.js           - Alumni data
     lib/
+      halaman.js          - Judul & deskripsi tiap halaman (SEO, sitemap)
       sheets.js           - Google Sheets integration
       form.js             - Form utilities
     App.jsx               - Routes configuration

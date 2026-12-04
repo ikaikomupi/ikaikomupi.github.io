@@ -2,12 +2,14 @@ import ContohBanner from "./ContohBanner";
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { fetchPostBySlug } from "../lib/sheets";
+import { useJudul } from "../lib/judul";
 import { ArrowLeft, Calendar, User, BookOpen } from "lucide-react";
 
 export default function PostPage() {
   const { slug } = useParams();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
+  useJudul(post?.judul && `${post.judul} · Setelah Toga`);
 
   useEffect(() => {
     setLoading(true);

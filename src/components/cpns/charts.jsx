@@ -1,8 +1,16 @@
 import { useState } from "react";
-import { PROVINSI, PETA_W, PETA_H } from "../../data/petaProvinsi";
+import { useJson } from "../../lib/cpns";
+
+// Batas 34 provinsi (sebelum pemekaran 2022). Sumber: Peta Dasar BAKOSURTANAL 1:250.000
+// via github.com/ans-4175/peta-indonesia-geojson, proyeksi equirectangular.
+// Disimpan sebagai JSON (~130 KB) dan diambil saat peta tampil, supaya tidak memperberat kode halaman.
+const PETA_URL = "/data/cpns/peta-provinsi.json";
 
 export function Peta({ data, pilih, onPilih }) {
   const [hover, setHover] = useState(null);
+  const { data: peta } = useJson(PETA_URL);
+  if (!peta) return <div className="w-full animate-pulse rounded-lg bg-stone-800/40" style={{ aspectRatio: "1000 / 377" }} aria-hidden="true" />;
+  const { w: PETA_W, h: PETA_H, provinsi: PROVINSI } = peta;
   const max = Math.max(1, ...Object.values(data));
   const warna = (v) => (v ? `rgba(245,158,11,${(0.22 + Math.sqrt(v / max) * 0.78).toFixed(2)})` : "var(--color-stone-700)");
   return (

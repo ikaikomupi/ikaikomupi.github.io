@@ -43,6 +43,7 @@ function PasswordGate({ onAuth }) {
             autoFocus
             onChange={(e) => { setPw(e.target.value); setError(false); }}
             placeholder="Kunci admin"
+            aria-label="Kunci admin"
             className={`w-full rounded-xl border bg-stone-900 px-4 py-3 text-sm text-stone-100 placeholder-stone-600 outline-none transition focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/20 ${error ? "border-red-500/50" : "border-white/8"}`}
           />
           {error && <p className="text-xs text-red-400">Isi kunci admin dulu.</p>}
@@ -62,12 +63,12 @@ function PasswordGate({ onAuth }) {
 
 function Field({ label, required, children }) {
   return (
-    <div>
-      <label className="mb-1.5 block text-xs font-medium text-stone-400">
+    <label className="block">
+      <span className="mb-1.5 block text-xs font-medium text-stone-400">
         {label}{required && <span className="ml-0.5 text-amber-500">*</span>}
-      </label>
+      </span>
       {children}
-    </div>
+    </label>
   );
 }
 
@@ -95,7 +96,7 @@ function AddEventForm({ onClose, onSaved }) {
     <div className="rounded-2xl border border-amber-500/20 bg-stone-900 p-6">
       <div className="mb-5 flex items-center justify-between">
         <h3 className="font-semibold text-stone-100">Tambah Event</h3>
-        <button onClick={onClose} className="rounded-lg p-1.5 text-stone-500 hover:bg-white/5 hover:text-white"><X className="h-4 w-4" /></button>
+        <button onClick={onClose} aria-label="Tutup formulir" className="rounded-lg p-1.5 text-stone-500 hover:bg-white/5 hover:text-white"><X className="h-4 w-4" /></button>
       </div>
       {done ? (
         <div className="flex flex-col items-center gap-2 py-8 text-center">
@@ -174,7 +175,7 @@ function AddPostForm({ onClose, onSaved }) {
     <div className="rounded-2xl border border-amber-500/20 bg-stone-900 p-6">
       <div className="mb-5 flex items-center justify-between">
         <h3 className="font-semibold text-stone-100">Tambah Artikel</h3>
-        <button onClick={onClose} className="rounded-lg p-1.5 text-stone-500 hover:bg-white/5 hover:text-white"><X className="h-4 w-4" /></button>
+        <button onClick={onClose} aria-label="Tutup formulir" className="rounded-lg p-1.5 text-stone-500 hover:bg-white/5 hover:text-white"><X className="h-4 w-4" /></button>
       </div>
       {done ? (
         <div className="flex flex-col items-center gap-2 py-8 text-center">

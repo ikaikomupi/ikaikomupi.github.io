@@ -65,7 +65,7 @@ function Masuk() {
         <p className="mt-4 rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-300">Link masuk sudah dikirim ke {email}. Buka email lalu klik linknya.</p>
       ) : (
         <form onSubmit={kirim} className="mt-4 flex flex-col gap-2 sm:flex-row">
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="email@contoh.com" className={input} />
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="email@contoh.com" aria-label="Alamat email" autoComplete="email" className={input} />
           <button disabled={status === "kirim"} className={tombolUtama}>
             {status === "kirim" && <Loader2 className="h-4 w-4 animate-spin" />} Kirim link
           </button>

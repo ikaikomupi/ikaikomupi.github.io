@@ -1,13 +1,29 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return null;
-}
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import { catatHalaman } from "./lib/analytics";
+import { useJudulRute } from "./lib/judul";
+
+// Pindah halaman lewat link: mulai dari atas. Tombol Back/Forward (POP): biarkan browser
+// mengembalikan posisi gulir, supaya posisi baca di daftar tidak hilang.
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  const jenis = useNavigationType();
+  useEffect(() => {
+    if (jenis !== "POP") window.scrollTo(0, 0);
+  }, [pathname, jenis]);
+  return null;
+}
+
+// Tampil sebentar saat kode halaman diunduh. Ikut tema (bukan hitam pekat di mode terang).
+function Memuat() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-ika-bg pt-16" role="status" aria-live="polite">
+      <span className="h-6 w-6 animate-spin rounded-full border-2 border-ika-line border-t-ika-oranye" aria-hidden="true" />
+      <span className="sr-only">Memuat halaman…</span>
+    </div>
+  );
+}
 
 const LandingPage = lazy(() => import("./components/LandingPage"));
 const Directory = lazy(() => import("./components/Directory"));
@@ -31,6 +47,7 @@ const NotFound = lazy(() => import("./components/NotFound"));
 function Layout() {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith("/admin");
+  useJudulRute(pathname);
   useEffect(() => {
     if (!isAdmin) catatHalaman(pathname);
   }, [pathname, isAdmin]);
@@ -38,7 +55,7 @@ function Layout() {
     <>
       <ScrollToTop />
       {!isAdmin && <Navbar />}
-      <Suspense fallback={<div className="min-h-screen bg-stone-950" />}>
+      <Suspense fallback={<Memuat />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/directory" element={<Directory />} />

@@ -36,7 +36,7 @@ Kalau lolos cek, commit dan push. Website otomatis memakai data baru.
 | `instansi` | ya | Nama instansi, ditulis konsisten antar tahun (mis. `Kementerian Agama`) |
 | `unit` | tidak | Unit/lokasi penempatan (mis. `Kanwil Kemenag Provinsi Papua`) |
 | `jenis_instansi` | ya | `Pusat` (kementerian/lembaga) atau `Daerah` (pemda) |
-| `provinsi` | tidak | Salah satu dari 34 nama provinsi di `src/data/petaProvinsi.js`. `null` kalau belum terpetakan. Provinsi hasil pemekaran 2022 ditulis sebagai provinsi induknya |
+| `provinsi` | tidak | Salah satu dari 34 nama provinsi di `public/data/cpns/peta-provinsi.json`. `null` kalau belum terpetakan. Provinsi hasil pemekaran 2022 ditulis sebagai provinsi induknya |
 | `jabatan` | ya | Nama jabatan persis dari SSCASN |
 | `kategori` | ya | `Primer` (humas), `Sekunder` (campuran: protokol, fasilitator, semua jurusan), `S-2 ke atas` (dosen, widyaiswara, peneliti) |
 | `pendidikan` | ya | `S-1` atau `S-2`. Jabatan terampil/D-III tidak dimasukkan |

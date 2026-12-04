@@ -12,6 +12,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { fetchAlumni } from "../lib/sheets";
+import { useJudul } from "../lib/judul";
 
 function getInitials(nama) {
   return nama
@@ -35,6 +36,7 @@ export default function ProfilePage() {
   const navigate = useNavigate();
   const [person, setPerson] = useState(null);
   const [loading, setLoading] = useState(true);
+  useJudul(person?.nama);
 
   useEffect(() => {
     fetchAlumni()

@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { Compass } from "lucide-react";
+import { useJudul } from "../lib/judul";
 
 export default function NotFound() {
+  useJudul("Halaman tidak ditemukan");
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-stone-950 px-6 pt-16 text-center">
       <Compass className="h-12 w-12 text-stone-600" />

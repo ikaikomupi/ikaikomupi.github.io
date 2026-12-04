@@ -17,8 +17,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # Gagalkan deploy kalau format data KOMpas ASN rusak, supaya data rusak tidak sampai live.
+      - run: npm run cpns:cek
+      - run: npm run lint
       - run: npm run build
-      - run: cp dist/index.html dist/404.html
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

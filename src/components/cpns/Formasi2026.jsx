@@ -247,7 +247,8 @@ function DaftarFormasi({ rows }) {
 
 export default function Formasi2026() {
   const { loading, data } = useJson("/data/cpns/formasi-2026-ilkom.json");
-  const rows = data?.formasi || [];
+  // useMemo supaya [] kosong tidak dibuat ulang tiap render (memicu hitung ulang ringkasan).
+  const rows = useMemo(() => data?.formasi || [], [data]);
   const ringkas = useMemo(() => {
     const inti = rows.filter((r) => r.kelompok === "inti");
     return {

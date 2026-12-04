@@ -1,5 +1,5 @@
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import QRCode from "qrcode";
+// pdf-lib dan qrcode besar (~400 KB): dimuat hanya saat PDF benar-benar dibaca/ditandatangani.
+const muatPdfLib = () => import("pdf-lib");
 
 // Hash SHA-256 (hex) dari isi file, dipakai sebagai "sidik jari" dokumen.
 export async function sha256Hex(bytes) {
@@ -13,6 +13,7 @@ export const urlVerifikasi = (id) => `${location.origin}/ttd/v/${id}`;
 const aman = (s) => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^\x20-\x7E\xA0-\xFF]/g, "?");
 
 export async function infoPdf(bytes) {
+  const { PDFDocument } = await muatPdfLib();
   const pdf = await PDFDocument.load(bytes);
   return { halaman: pdf.getPageCount() };
 }
@@ -49,6 +50,7 @@ const formatWaktu = (d) =>
 
 // Tempel kotak TTD (gambar TTD, nama, jabatan, waktu, QR verifikasi) ke halaman yang dipilih.
 export async function tempelTtd(bytes, { id, ttdPng, nama, jabatan, halaman, posisi }) {
+  const [{ PDFDocument, StandardFonts, rgb }, { default: QRCode }] = await Promise.all([muatPdfLib(), import("qrcode")]);
   const pdf = await PDFDocument.load(bytes);
   const page = pdf.getPage(halaman - 1);
   const { width: pw } = page.getSize();
