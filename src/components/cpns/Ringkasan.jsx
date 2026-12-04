@@ -209,6 +209,18 @@ export default function Ringkasan() {
 
   return (
     <>
+      <Link
+        to="/cpns/formasi-2026"
+        className="group mb-8 flex items-center gap-4 rounded-3xl rounded-bl-md bg-ika-merah p-5 text-[#fff] transition hover:brightness-110"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full rounded-bl-none bg-[#fff] font-display text-sm font-semibold text-ika-merah">2026</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-xl">Formasi CPNS 2026 untuk S-1 Ilmu Komunikasi sudah dipetakan</span>
+          <span className="mt-0.5 block text-sm text-[#fff]/80">784 formasi di 15 instansi: humas, protokol, kerja sama, dan lainnya. Lihat per jabatan, instansi, dan provinsi.</span>
+        </span>
+        <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" />
+      </Link>
+
       <JalurCepat />
 
       <div className="mb-8 rounded-3xl bg-ika-surface p-5">

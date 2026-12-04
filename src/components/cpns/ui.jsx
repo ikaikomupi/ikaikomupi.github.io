@@ -1,11 +1,12 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  AlertTriangle, LayoutDashboard, Sparkles, BookOpen, Send, ClipboardCheck, Wallet, FileText, ArrowRight,
+  AlertTriangle, LayoutDashboard, MapPinned, Sparkles, BookOpen, Send, ClipboardCheck, Wallet, FileText, ArrowRight,
 } from "lucide-react";
 import { Cincin, IlusKompas } from "../beranda/Ilustrasi";
 
 export const TABS = [
   { to: "/cpns", label: "Ringkasan", end: true, icon: LayoutDashboard },
+  { to: "/cpns/formasi-2026", label: "Formasi 2026", icon: MapPinned },
   { to: "/cpns/rekomendasi", label: "Rekomendasi", icon: Sparkles },
   { to: "/cpns/belajar", label: "Belajar", icon: BookOpen },
   { to: "/cpns/lapor", label: "Lapor Hasil", icon: Send },

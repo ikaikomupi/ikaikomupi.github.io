@@ -5,6 +5,7 @@ import { LmsProvider } from "../lib/lms";
 import { CpnsHeader, Memuat } from "./cpns/ui";
 
 const Ringkasan = lazy(() => import("./cpns/Ringkasan"));
+const Formasi2026 = lazy(() => import("./cpns/Formasi2026"));
 const Rekomendasi = lazy(() => import("./cpns/Rekomendasi"));
 const Lapor = lazy(() => import("./cpns/Lapor"));
 const Belajar = lazy(() => import("./cpns/belajar/Belajar"));
@@ -28,6 +29,7 @@ export default function CpnsPage() {
         <Suspense fallback={<Memuat />}>
           <Routes>
             <Route index element={<Ringkasan />} />
+            <Route path="formasi-2026" element={<Formasi2026 />} />
             <Route path="rekomendasi" element={<Rekomendasi />} />
             <Route path="belajar" element={<Belajar />} />
             <Route path="belajar/bab/:babId" element={<Bab />} />
