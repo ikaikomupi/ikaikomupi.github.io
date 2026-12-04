@@ -17,6 +17,7 @@ const menu = [
       { to: "/organisasi", label: "Organisasi", desc: "Struktur dan kepengurusan" },
       { to: "/ad-art", label: "AD/ART", desc: "Anggaran Dasar & Rumah Tangga" },
       { to: "/publikasi", label: "Publikasi", desc: "Kajian, rekomendasi, dan laporan" },
+      { to: "/akreditasi", label: "Akreditasi", desc: "Unduh sertifikat akreditasi prodi" },
     ],
   },
   { to: "/directory", label: "Alumni Kami" },
