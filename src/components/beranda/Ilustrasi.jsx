@@ -271,3 +271,30 @@ export function IlusStruktur({ className = "" }) {
     </svg>
   );
 }
+
+export function IlusSertifikat({ className = "" }) {
+  // Sertifikat berbingkai dengan medali berpita: sertifikat akreditasi.
+  return (
+    <svg viewBox="0 0 240 190" className={className} aria-hidden="true">
+      <rect x="30" y="30" width="170" height="122" rx="8" fill={T} opacity="0.12" transform="rotate(-6 115 91)" />
+      <rect x="22" y="24" width="174" height="124" rx="8" fill={B} stroke={T} strokeOpacity="0.25" strokeWidth="2" />
+      <rect x="31" y="33" width="156" height="106" rx="4" fill="none" stroke={M} strokeWidth="2" strokeDasharray="1 4" strokeLinecap="round" />
+      <rect x="74" y="46" width="70" height="8" rx="4" fill={M} />
+      <rect x="62" y="62" width="94" height="5" rx="2.5" fill={T} opacity="0.22" />
+      <rect x="70" y="73" width="78" height="5" rx="2.5" fill={T} opacity="0.22" />
+      <rect x="84" y="88" width="50" height="10" rx="5" fill={O} />
+      <rect x="44" y="118" width="40" height="4" rx="2" fill={T} opacity="0.3" />
+      <path d="M48 112c6-8 10 4 16-4s8 2 14-2" fill="none" stroke={T} strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
+      <path d="M172 124l-12 44 13-7 8 12 6-43z" fill={M} />
+      <path d="M196 124l10 42-12-6-9 11-3-41z" fill={O} />
+      <circle cx="184" cy="120" r="27" fill={K} />
+      <circle cx="184" cy="120" r="20" fill="none" stroke={T} strokeOpacity="0.35" strokeWidth="2" strokeDasharray="3 3" />
+      <path d="M174 120l7 7 13-14" fill="none" stroke={T} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <g fill={K}>
+        <path d="M218 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+        <circle cx="14" cy="150" r="4" />
+      </g>
+      <circle cx="12" cy="44" r="5" fill={O} />
+    </svg>
+  );
+}
