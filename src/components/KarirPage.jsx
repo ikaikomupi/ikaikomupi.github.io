@@ -1,6 +1,13 @@
 import { useState } from "react";
-import { Briefcase, MapPin, MessageCircle, Clock, User } from "lucide-react";
-import ContohBanner from "./ContohBanner";
+import { MapPin, MessageCircle, Clock, ChevronDown, ArrowUpRight } from "lucide-react";
+import Footer from "./Footer";
+import { IlusKarir, IlusToa } from "./beranda/Ilustrasi";
+import { Pembuka, Chips, CatatanContoh, Kosong, Label, tombolUtama } from "./ika/Bersama";
+
+// Karir bergaya beranda: pembuka berilustrasi, saring tipe kerja, kartu lowongan bergaya obrolan,
+// dan ajakan titip lowongan di akhir.
+
+const LINK_TITIP = "https://bit.ly/TitipLokerIKAIKOM";
 
 const DUMMY_LOWONGAN = [
   {
@@ -12,210 +19,206 @@ const DUMMY_LOWONGAN = [
     kota: "Bandung",
     poster_nama: "Alumni IKOM UPI",
     deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-    deskripsi: "Ini adalah contoh tampilan lowongan. Fitur ini akan segera aktif — lowongan nyata akan dibagikan langsung oleh alumni IKOM UPI.",
+    deskripsi: "Ini adalah contoh tampilan lowongan. Fitur ini akan segera aktif: lowongan nyata akan dibagikan langsung oleh alumni IKOM UPI.",
     kontak: null,
     created_at: new Date().toISOString(),
   },
 ];
 
-const TIPE = ["Semua", "Full-time", "Part-time", "Magang", "Freelance"];
+const TIPE = ["Full-time", "Part-time", "Magang", "Freelance"];
 
-const TIPE_COLOR = {
-  "Full-time": "text-amber-400 bg-amber-500/10 ring-amber-500/20",
-  "Part-time": "text-sky-400 bg-sky-500/10 ring-sky-500/20",
-  "Magang": "text-emerald-400 bg-emerald-500/10 ring-emerald-500/20",
-  "Freelance": "text-purple-400 bg-purple-500/10 ring-purple-500/20",
+const GAYA_TIPE = {
+  "Full-time": { titik: "bg-ika-merah", avatar: "bg-ika-merah text-[#fff]" },
+  "Part-time": { titik: "bg-ika-oranye", avatar: "bg-ika-oranye text-[#fff]" },
+  Magang: { titik: "bg-ika-kuning", avatar: "bg-ika-kuning text-[#1f1d1a]" },
+  Freelance: { titik: "bg-ika-emas", avatar: "bg-ika-emas text-[#1f1d1a]" },
 };
+const gayaTipe = (t) => GAYA_TIPE[t] || { titik: "bg-ika-muted", avatar: "bg-ika-line text-ika-ink" };
 
-function DeadlineBadge({ deadline }) {
+const inisial = (n = "") =>
+  n
+    .replace(/^(PT|CV)\.?\s+/i, "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((k) => k[0])
+    .join("")
+    .toUpperCase();
+
+function sisaHari(deadline) {
   if (!deadline) return null;
-  const d = new Date(deadline);
-  const now = new Date();
-  const daysLeft = Math.ceil((d - now) / (1000 * 60 * 60 * 24));
-  const isExpired = daysLeft < 0;
-  const isUrgent = daysLeft >= 0 && daysLeft <= 7;
+  return Math.ceil((new Date(deadline) - new Date()) / 86400000);
+}
 
-  const label = isExpired
-    ? "Ditutup"
-    : daysLeft === 0
-    ? "Hari ini"
-    : `${daysLeft} hari lagi`;
-
+function Tenggat({ deadline }) {
+  const n = sisaHari(deadline);
+  if (n == null) return null;
+  const tutup = n < 0;
+  const mepet = n >= 0 && n <= 7;
+  const teks = tutup ? "Sudah ditutup" : n === 0 ? "Tutup hari ini" : `Tutup ${n} hari lagi`;
   return (
-    <span
-      className={`flex items-center gap-1 text-xs ${
-        isExpired
-          ? "text-stone-600"
-          : isUrgent
-          ? "text-rose-400"
-          : "text-stone-500"
-      }`}
-    >
-      <Clock className="h-3.5 w-3.5" />
-      Deadline: {label}
+    <span className={`inline-flex items-center gap-1.5 ${mepet ? "font-semibold text-ika-merah" : ""}`}>
+      <Clock className="h-4 w-4" aria-hidden="true" />
+      {teks}
     </span>
   );
 }
 
-function LowonganCard({ item }) {
-  const [expanded, setExpanded] = useState(false);
-  const tipeClass = TIPE_COLOR[item.tipe] || "text-stone-400 bg-stone-500/10 ring-stone-500/20";
-  const isExpired = item.deadline ? new Date(item.deadline) < new Date() : false;
+function KartuLowongan({ item }) {
+  const [buka, setBuka] = useState(false);
+  const tutup = (sisaHari(item.deadline) ?? 0) < 0;
+  const gaya = gayaTipe(item.tipe);
+  const idDetail = `lowongan-${item.id}`;
 
   return (
-    <div
-      className={`group relative overflow-hidden rounded-2xl border bg-stone-900 transition-all duration-300 ${
-        isExpired
-          ? "border-white/5 opacity-60"
-          : "border-white/8 hover:border-amber-500/20 hover:shadow-lg hover:shadow-amber-500/5"
-      }`}
-    >
-      {!isExpired && (
-        <div className="absolute inset-y-0 left-0 w-0.5 bg-gradient-to-b from-amber-500/60 via-amber-500/20 to-transparent" />
-      )}
+    <article className={`rounded-3xl bg-ika-surface p-5 transition-colors sm:p-7 ${tutup ? "opacity-60" : ""}`}>
+      <div className="flex items-start gap-4 sm:gap-5">
+        <span
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full rounded-bl-none font-display text-lg font-semibold sm:h-14 sm:w-14 ${gaya.avatar}`}
+          aria-hidden="true"
+        >
+          {inisial(item.perusahaan)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <Label titik={gaya.titik}>{item.tipe}</Label>
+            {item.industri && <Label titik="bg-ika-line">{item.industri}</Label>}
+            {tutup && <Label titik="bg-ika-muted">Ditutup</Label>}
+          </div>
+          <h3 className="mt-3 font-display text-2xl leading-[1.15] text-ika-ink">{item.judul}</h3>
+          <p className="mt-1 text-[15px] font-medium text-ika-oranye">{item.perusahaan}</p>
 
-      <div className="p-6">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${tipeClass}`}>
-            {item.tipe}
-          </span>
-          {item.industri && (
-            <span className="rounded-full bg-stone-800 px-2.5 py-0.5 text-xs text-stone-400 ring-1 ring-white/8">
-              {item.industri}
-            </span>
-          )}
-          {isExpired && (
-            <span className="rounded-full bg-stone-800 px-2.5 py-0.5 text-xs text-stone-500 ring-1 ring-white/5">
-              Ditutup
-            </span>
-          )}
-        </div>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-ika-muted">
+            {item.kota && (
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                {item.kota}
+              </span>
+            )}
+            <Tenggat deadline={item.deadline} />
+          </div>
 
-        <h3 className="mb-1 text-base font-semibold text-stone-100 leading-snug">
-          {item.judul}
-        </h3>
-        <p className="mb-3 text-sm font-medium text-amber-400/80">{item.perusahaan}</p>
-
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500">
-          {item.kota && (
-            <span className="flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5" />
-              {item.kota}
-            </span>
-          )}
           {item.poster_nama && (
-            <span className="flex items-center gap-1">
-              <User className="h-3.5 w-3.5" />
-              Dibagikan oleh {item.poster_nama}
-            </span>
+            <p className="mt-4 inline-flex rounded-2xl rounded-tl-sm bg-ika-bg px-3.5 py-2 text-[13px] text-ika-muted ring-1 ring-ika-line">
+              Dibagikan oleh&nbsp;<span className="font-semibold text-ika-ink">{item.poster_nama}</span>
+            </p>
           )}
-          <DeadlineBadge deadline={item.deadline} />
+
+          {item.deskripsi && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setBuka((v) => !v)}
+                aria-expanded={buka}
+                aria-controls={idDetail}
+                className="inline-flex items-center gap-1 text-[14px] font-semibold text-ika-merah underline-offset-4 hover:underline"
+              >
+                {buka ? "Sembunyikan detail" : "Lihat detail"}
+                <ChevronDown className={`h-4 w-4 transition-transform ${buka ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              {buka && (
+                <div id={idDetail} className="mt-4 border-t border-ika-line pt-4">
+                  <p className="text-[15px] leading-relaxed text-ika-ink/85">{item.deskripsi}</p>
+                  {item.kontak && !tutup && (
+                    <a
+                      href={`https://wa.me/${item.kontak.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${tombolUtama} mt-4 !px-5 !py-2.5 !text-[14px]`}
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" /> Hubungi via WhatsApp
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
-
-        {item.deskripsi && (
-          <button
-            onClick={() => setExpanded((v) => !v)}
-            className="mt-3 text-xs font-medium text-amber-500/70 hover:text-amber-400 transition-colors"
-          >
-            {expanded ? "Sembunyikan ↑" : "Lihat detail ↓"}
-          </button>
-        )}
-
-        {expanded && (
-          <p className="mt-3 border-t border-white/6 pt-3 text-sm leading-relaxed text-stone-400">
-            {item.deskripsi}
-          </p>
-        )}
-
-        {expanded && item.kontak && !isExpired && (
-          <a
-            href={`https://wa.me/${item.kontak.replace(/\D/g, "")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-ink hover:bg-amber-400 transition-colors"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            Hubungi via WhatsApp
-          </a>
-        )}
       </div>
-    </div>
+    </article>
   );
 }
 
-
 export default function KarirPage() {
   const [filter, setFilter] = useState("Semua");
-
-  const filtered =
-    filter === "Semua"
-      ? DUMMY_LOWONGAN
-      : DUMMY_LOWONGAN.filter((l) => l.tipe === filter);
+  const lowongan = DUMMY_LOWONGAN;
+  const tampil = filter === "Semua" ? lowongan : lowongan.filter((l) => l.tipe === filter);
+  const hitung = (t) => (t === "Semua" ? lowongan.length : lowongan.filter((l) => l.tipe === t).length);
 
   return (
-    <div className="min-h-screen bg-stone-950 pt-16">
-      {/* Hero */}
-      <div className="relative overflow-hidden border-b border-white/8 bg-stone-950 px-6 py-16 text-center">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage: "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div
-          className="pointer-events-none absolute -top-20 left-1/2 h-60 w-80 -translate-x-1/2 rounded-full blur-3xl"
-          style={{ background: "rgba(245,158,11,0.08)" }}
-        />
-        <div className="relative mx-auto max-w-2xl">
-          <span className="mb-4 inline-block rounded-full bg-amber-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400">
-            IKA IKOM UPI
-          </span>
-          <h1 className="mb-4 text-4xl font-bold text-stone-100">Karir & Referral</h1>
-          <p className="text-base leading-relaxed text-stone-400">
-            Lowongan kerja dan referral peluang yang dibagikan antar alumni IKOM UPI.
-            Saling bantu, saling tumbuh.
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-ika-bg">
+      <Pembuka
+        label="Karir & referral"
+        judul="Alumni bantu alumni."
+        deskripsi="Lowongan kerja dan referral yang dibagikan antar alumni Ilmu Komunikasi UPI. Dulu ada yang membukakan pintu untuk kita, sekarang giliran kita."
+        Ilus={IlusKarir}
+        obrolan={[
+          { dari: "Angkatan 2016", teks: "Kantorku lagi buka posisi content strategist!" },
+          { dari: "Angkatan 2021", teks: "Boleh minta referral, Kak? 🙏" },
+        ]}
+      >
+        <a href={LINK_TITIP} target="_blank" rel="noopener noreferrer" className={tombolUtama}>
+          Titipkan lowongan <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </Pembuka>
 
-      <div className="mx-auto max-w-3xl px-6 py-10">
-        {/* Filter tipe */}
-        <div className="mb-8 flex flex-wrap gap-2">
-          {TIPE.map((t) => (
-            <button
-              key={t}
-              onClick={() => setFilter(t)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                filter === t
-                  ? "bg-amber-500 text-ink"
-                  : "bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-white"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-
-        <ContohBanner>Fitur lowongan belum aktif. Kartu di bawah ini contoh tampilan.</ContohBanner>
-
-        {/* List */}
-        {filtered.length === 0 ? (
-          <div className="py-20 text-center">
-            <Briefcase className="mx-auto mb-4 h-12 w-12 text-stone-700" />
-            <p className="text-stone-500">Belum ada lowongan untuk kategori ini.</p>
-            <p className="mt-2 text-sm text-stone-600">
-              Punya lowongan atau referral? Bagikan ke grup WA angkatan.
-            </p>
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
+        {/* Lebar baca nyaman, rata kiri dengan pembuka. */}
+        <div className="max-w-4xl">
+          <div className="mb-8">
+            <Chips
+              label="Saring berdasarkan tipe kerja"
+              aktif={filter}
+              onPilih={setFilter}
+              pilihan={["Semua", ...TIPE].map((t) => ({ id: t, label: t, jumlah: hitung(t), titik: t === "Semua" ? null : gayaTipe(t).titik }))}
+            />
           </div>
-        ) : (
-          <div className="space-y-4">
-            {filtered.map((item) => (
-              <LowonganCard key={item.id} item={item} />
-            ))}
+  
+          <CatatanContoh>Fitur lowongan belum aktif. Kartu di bawah ini contoh tampilan.</CatatanContoh>
+  
+          {tampil.length === 0 ? (
+            <Kosong judul="Belum ada lowongan untuk tipe ini.">
+              Punya lowongan atau referral?{" "}
+              <a href={LINK_TITIP} target="_blank" rel="noopener noreferrer" className="font-semibold text-ika-merah underline-offset-4 hover:underline">
+                Titipkan ke kami
+              </a>
+              , nanti kami sebarkan ke jejaring alumni.
+            </Kosong>
+          ) : (
+            <div className="space-y-4">
+              {tampil.map((item) => (
+                <KartuLowongan key={item.id} item={item} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Ajakan titip lowongan, senada dengan pita merah di beranda */}
+      <section className="relative overflow-hidden bg-[#b5272d] px-4 py-16 text-[#fff] sm:px-6 sm:py-20">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#e0601f]/40" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_auto]">
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
+            <IlusToa className="h-28 w-36 shrink-0 sm:h-36 sm:w-44" />
+            <div>
+              <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">Ada lowongan di kantormu?</h2>
+              <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-[#fff]/85">
+                Titipkan ke kami. Lowongannya kami sebarkan ke jejaring alumni Ilmu Komunikasi UPI dari semua angkatan.
+              </p>
+            </div>
           </div>
-        )}
-      </div>
+          <a
+            href={LINK_TITIP}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 self-start rounded-full bg-[#fff] px-6 py-3 text-[15px] font-semibold text-[#b5272d] transition hover:bg-[#fff]/90 md:self-center"
+          >
+            Titipkan lowongan <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }

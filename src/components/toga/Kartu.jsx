@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Label } from "../ika/Bersama";
 import { IlusKarir, IlusDirektori, IlusArah, IlusSosial, IlusToga } from "../beranda/Ilustrasi";
 
 // Bagian bersama Setelah Toga (daftar & halaman artikel), gaya beranda: token ika-*, font display,
@@ -29,10 +30,9 @@ export const inisial = (n = "") =>
 
 export function LabelKategori({ kategori, className = "" }) {
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full bg-ika-bg px-3 py-1 text-xs font-semibold text-ika-ink ring-1 ring-ika-line ${className}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${gayaKategori(kategori).titik}`} aria-hidden="true" />
+    <Label titik={gayaKategori(kategori).titik} className={className}>
       {kategori}
-    </span>
+    </Label>
   );
 }
 
@@ -110,14 +110,4 @@ export function KartuKerangka({ besar = false }) {
   );
 }
 
-// Penanda konten contoh, gaya balon chat (versi ika dari ContohBanner).
-export function CatatanContoh({ children }) {
-  return (
-    <div className="mb-8 flex items-start gap-3">
-      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full rounded-bl-none bg-ika-kuning text-sm font-bold text-[#1f1d1a]" aria-hidden="true">
-        i
-      </span>
-      <p className="rounded-2xl rounded-tl-sm bg-ika-surface px-4 py-2.5 text-[14px] leading-snug text-ika-ink ring-1 ring-ika-line">{children}</p>
-    </div>
-  );
-}
+export { CatatanContoh } from "../ika/Bersama";
